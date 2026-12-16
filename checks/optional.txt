@@ -1,0 +1,3 @@
+Additional independent check of the polygon equations. Under the author's direction, AI systems assisted with the construction and wrote the verification code.
+
+Run node independent.cjs with Node.js 24, without packages. It checks the original two-parameter formulas by sparse integer polynomial arithmetic for n = 5 through 10, reverse elimination, boundary lines and specializations. It also tests two points at L = 1 and rejects two damaged inputs. The exact output is recorded in independent.log. The name “independent” refers to the implementation, not a claim of human review.

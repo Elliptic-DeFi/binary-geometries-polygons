@@ -1,0 +1,213 @@
+% Category: math.AG (secondary math.CO)
+% Self-contained LaTeX source. References are embedded.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Binary geometries for every polygon with at least four sides}
+\author{Patrick S J Loughran}
+\date{16 December 2026}
+\hypersetup{pdfauthor={Patrick S J Loughran},pdfsubject={Algebraic geometry and combinatorics},pdftitle={Binary geometries for every polygon with at least four sides}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\raggedbottom
+\newcommand{\pf}{\textit{Proof.} }
+\newcommand{\fin}{\hfill$\square$\par}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\lem}[2]{\medskip\textbf{Lemma #1\quad #2.} }
+\pagestyle{myheadings}
+\markright{\small Binary geometries for polygons\hfill Patrick S J Loughran\quad}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Binary geometries for every polygon\\with at least four sides\par}
+\medskip
+{\large Patrick S J Loughran\par}
+{\small 16 December 2026\par}
+\end{center}
+
+{\small\textbf{Abstract.} For every $n\ge 4$, we construct a binary geometry for the face complex of the $n$-gon using symmetric integral exponents. The case $n=7$ disproves the necessity direction of Lam's Conjecture 2.14. A subset of $n-2$ equations generates the full ideal, which is geometrically prime. The resulting surface is a smooth complete intersection. Its coordinate boundary consists of $n$ lines meeting transversely in a cycle, and its nonnegative real part is a closed disk.\par}
+
+\section*{1\quad Statement}
+In cluster string integrals, the $u$-equations encode compatibility among boundary limits that govern factorization [5]. Here we ask which polygons admit such equations in the sense of Lam [1, Definition 2.1].
+
+Write $C_n$ for the simplicial complex of the vertices and edges of an $n$-gon, including the empty face. For $n\ge4$ this is a flag complex. Two distinct vertices are compatible precisely when they are adjacent. A binary geometry for $C_n$ is an affine complex surface defined by the $u$-equations below with positive integral exponents on precisely the incompatible ordered pairs. Setting coordinates in $S$ to zero must give the empty set for each nonface and a nonempty irreducible variety of pure codimension $|S|$ for each face, including $S=\varnothing$.
+
+\textbf{Theorem (proved in Sections 2--4).} Let $n\ge4$. Give the vertices their cyclic order $0,\ldots,n-1$. Put $a_{ij}=0$ if $i=j$ or $i,j$ are adjacent. Otherwise put
+\[
+ a_{ij}=\begin{cases}
+  1 & \min(i,j)<2,\\
+  |i-j|-1 & i,j\ge2.
+ \end{cases}
+ \quad M_i=\prod_{j=0}^{n-1}u_j^{a_{ij}},\qquad F_i=u_i+M_i-1.
+\]
+The absolute difference uses the indicated integer representatives. For $K=\Q$ or $\C$ the ideal $I=(F_0,\ldots,F_{n-1})$ in $R=K[u_0,\ldots,u_{n-1}]$ is prime of height $n-2$, and
+\[
+                 I=(F_1,\ldots,F_{n-2}).
+\]
+The complex zero set is a smooth binary geometry for $C_n$.
+
+Lam [1, Conjecture 2.14, p.~21] conjectured that the possible sizes are exactly $4,5,6,8$. For the counterexample $n=7$, the monomials $M_i$ in order are
+\[
+\begin{gathered}
+u_2u_3u_4u_5,\quad u_3u_4u_5u_6,\quad u_0u_4u_5^2u_6^3,\quad u_0u_1u_5u_6^2,\\
+u_0u_1u_2u_6,\quad u_0u_1u_2^2u_3,\quad u_1u_2^3u_3^2u_4.
+\end{gathered}
+\]
+The smoothness and ideal statements also answer [1, Problem 2.2] for these examples.
+
+\vfill
+{\small\textbf{AI disclosure.} Under my direction, AI systems assisted with the construction, developed the proofs, wrote the verification code and helped draft and check this note. I take responsibility for its contents.\par}
+
+\newpage
+\section*{2\quad A polynomial change of coordinates}
+The proof uses products on the two sides of each cut in the list $u_2,\ldots,u_{n-1}$. These products replace the high powers in the equations by a sequence of quadratic relations. The change of coordinates is polynomial in both directions, including where individual coordinates vanish.
+
+Put $N=n-3$. For $1\le i\le N$ define
+\[
+ A_i=\prod_{j=2}^{i+1}u_j,\qquad B_i=\prod_{j=i+2}^{n-1}u_j,\qquad
+ p_i=u_1\prod_{k=1}^{i-1}A_k,\qquad q_i=u_0\prod_{k=i+1}^{N} B_k .
+\]
+Write $L=A_i B_i=\prod_{j=2}^{n-1}u_j$. Empty products are one.
+
+\lem{1}{Two redundant rows} Modulo $F_1,\ldots,F_{n-2}$ we have
+$1-A_i=q_i$ and $1-B_i=p_i$ for all $i$. In particular $F_0=F_{n-1}=0$ in this quotient.
+
+\pf The equations $F_1=\cdots=F_{n-2}=0$ say
+\[
+  1-B_1=p_1,\qquad 1-A_1=q_1,\qquad
+  1-u_{i+2}=p_iq_{i+1}\quad(1\le i<N).
+\]
+Indeed a left variable $u_j$, $2\le j\le i$, occurs in $A_{j-1},\ldots,A_{i-1}$, giving $i+1-j$ copies. A right variable $u_j$, $i+4\le j\le n-1$, occurs in $B_{i+2},\ldots,B_{j-2}$, giving $j-i-3$ copies. The same right count with $i=0$ gives $q_1$ in row 2.
+
+The equalities hold at $i=1$ since $A_1=u_2$. Assume they hold at $i<N$. Since $B_i=u_{i+2}B_{i+1}$,
+\[
+ 1-B_{i+1}=p_i-p_iq_{i+1}B_{i+1}
+ =p_i(1-q_i)=p_i A_i=p_{i+1}.
+\]
+Since $A_{i+1}=A_i u_{i+2}$,
+\[
+ 1-A_{i+1}=q_i+A_i p_i q_{i+1}
+ =q_{i+1}(B_{i+1}+p_{i+1})=q_{i+1}.
+\]
+Finally $q_N=u_0$ and $p_N=M_{n-1}$ by the left count with $i=N$. Also $A_N=M_0$. The proof includes $N=1$, when there is no induction step. \fin
+
+\lem{2}{Presentation} There is a $K$-algebra isomorphism
+\[
+ R/I \ \simeq\ \mathcal R_N =
+ K[L,x_1,\ldots,x_{N+1}]\big/\big((1-x_i)x_{i+1}-Lx_i:1\le i\le N\big).
+\]
+
+\pf In $R/I$ put $x_i=1-B_i$ for $i\le N$ and $x_{N+1}=A_N-L$. Then $x_{i+1}=A_i x_i=A_i-L$ by Lemma 1 for $i<N$, and by definition for $i=N$. It follows that $(1-x_i)x_{i+1}=Lx_i$. Sending the indeterminate $L$ to $\prod_{j=2}^{n-1}u_j$ and the $x_i$ to these elements defines a homomorphism $\mathcal R_N\to R/I$.
+\newpage
+\textbf{Proof of Lemma 2, continued.} In $\mathcal R_N$ write $a_i=L+x_{i+1}$ and $b_i=1-x_i$. The relations give $a_i b_i=L$ and $a_i x_i=x_{i+1}$. Set
+\[
+ U_0=1-a_N,\qquad U_1=x_1,\qquad U_2=a_1,\qquad U_{n-1}=b_N,
+\]
+\[
+ U_{i+2}=1-x_i(1-a_{i+1})\qquad(1\le i<N).
+\]
+We claim $A_i(U)=a_i$ and $B_i(U)=b_i$. The end cases follow from $U_2$ and $U_{n-1}$. The two induction steps are
+\begin{align*}
+ a_i U_{i+2}&=a_i-x_{i+1}(1-a_{i+1})
+ =L+x_{i+1}a_{i+1}=a_{i+1},\\
+ b_{i+1}U_{i+2}&=b_i b_{i+1}+x_i L
+ =b_i(1-x_{i+1})+b_i x_{i+1}=b_i .
+\end{align*}
+Thus $p_i(U)=x_i$ by forward induction. Also $q_i(U)=1-a_i$ by backward induction, since $b_{i+1}(1-a_{i+1})=b_{i+1}-L=1-a_i$. It follows that $F_j(U)=0$ for $1\le j\le n-2$. Lemma 1 now gives $F_0(U)=F_{n-1}(U)=0$. This defines $R/I\to \mathcal R_N$.
+
+Substituting $U$ recovers $L=a_i b_i$, $x_i=1-b_i$ and $x_{N+1}=a_N-L$. Conversely $a_i,b_i$ map to $A_i,B_i$, and the two identities of Lemma 1 recover every $u_j$ from the formulas for $U_j$. \fin
+
+\section*{3\quad Primeness}
+On the open set $L\ne0$, the relations of Lemma 2 allow elimination of $x_2,\ldots,x_{N+1}$. To recover the full ideal from this open set, we must first show that localizing at $L$ loses no information. The following lemma gives this injectivity without assuming that the ring is reduced.
+
+\lem{3}{Regularity of $L$} Multiplication by $L$ is injective on $\mathcal R_N$.
+
+\pf Build $\mathcal R_N$ from $\mathcal R_0=K[L,x_1]$ one relation at a time. Write $\mathcal R_i$ for the quotient after adding $x_2,\ldots,x_{i+1}$ and the corresponding $i$ relations. $L$ is regular in $\mathcal R_0$. Suppose $L$ acts injectively on $\mathcal R_{i-1}$. Put $S=\mathcal R_{i-1}[x_{i+1}]$ and $g=(1-x_i)x_{i+1}-Lx_i$. In $\mathcal R_{i-1}/(L)$ grade by degree in $x_i$ alone. All preceding relations after reduction modulo $L$ are homogeneous for this grading, including $(1-x_{i-1})x_i$ when $i>1$.
+
+To see why the grading suffices, write a nonzero element as a sum of homogeneous terms $v_d+v_{d+1}+\cdots$ with $v_d\ne0$. The degree-$d$ term of its product with $1-x_i$ is still $v_d$. Thus multiplication by $1-x_i$ is injective. The new indeterminate $x_{i+1}$ is also regular. Hence $\bar g=(1-x_i)x_{i+1}$ is regular in $S/(L)$. 
+
+Suppose now that the class of $h$ in $S/(g)$ is killed by $L$. Write $Lh=gf$ in $S$. Reducing modulo $L$ gives $\bar g\bar f=0$, hence $\bar f=0$ and $f=Lf'$. Since $L$ acts injectively on $S$ by induction, cancellation in $Lh=Lg f'$ gives $h=gf'$. Its class is zero, proving the induction step. \fin
+
+\newpage
+\section*{4\quad Dimension, boundary and smoothness}
+\lem{4}{The open set $L\ne0$} Define
+\[
+ D_0=1,\qquad D_i=1-x_1\sum_{h=0}^{i-1}L^h\quad(1\le i\le N).
+\]
+Then $\mathcal R_N[L^{-1}]$ is isomorphic to
+$K[L,x_1,(L D_1\cdots D_N)^{-1}]$.
+
+\pf Each $D_i$ is a nonzero polynomial, as seen at $x_1=0$. In $\mathcal R_N[L^{-1}]$, the product $(1-x_i)(L+x_{i+1})=L$ is a unit. Thus $1-x_i$ is a unit. Starting at $D_0=1$, the identities
+\[
+ x_i=L^{i-1}x_1/D_{i-1},\qquad
+ 1-x_i=D_i/D_{i-1},\qquad x_{i+1}=Lx_i/(1-x_i)
+\]
+successively show that every $D_i$ is a unit and express all $x_j$ in terms of $L,x_1$. Conversely the same expressions in the stated polynomial localization satisfy the relations by $D_i=D_{i-1}-L^{i-1}x_1$. They give mutually inverse maps. \fin
+
+\textbf{Consequence (proved).} By Lemma 3, $\mathcal R_N$ injects into this domain. Its fraction field is $K(L,x_1)$, so its dimension is two by the dimension theorem for affine domains. Thus $I$ is prime of height $n-2$. Lemma 1 gives $n-2$ generators, proving the complete intersection assertion. Primeness over $\C$ implies primeness over $\overline{\Q}$ by faithful flatness of the field extension $\overline{\Q}\subset\C$.
+
+\lem{5}{Boundary and regularity} Setting $u_i=0$ gives the reduced line
+\[
+ u_i=0,\quad u_{i-1}+u_{i+1}=1,\qquad
+ u_j=1\quad(j\notin\{i-1,i,i+1\}),
+\]
+with indices taken cyclically. Adjacent lines meet transversely in a single point. No other pairs and no triples meet. The complex surface is smooth.
+
+\pf The equations for vertices incompatible with $i$ force $u_j=1$. The row at $i$ then holds, and both neighboring equations become the stated sum since exponents across cyclic distance two are one. This proves equality of ideals after adding $u_i$. An additional zero must be a neighbor and forces every remaining coordinate to one, giving a reduced point.
+
+Off the boundary we have $L\ne0$, so Lemma 4 gives smoothness. At a closed point on a boundary line, the local ring has dimension two. Its quotient by $u_i$ is the local ring of a line, with principal maximal ideal. Lifting a generator and adding $u_i$ gives at most two generators upstairs, proving regularity. At a crossing the two vanishing coordinates generate the maximal ideal by the reduced point calculation. They are therefore regular parameters. \fin
+
+\textbf{Proof of the theorem.} The surface, lines and points give exactly the nonempty intersections of codimensions zero, one and two required by Definition 2.1. \fin
+\newpage
+\section*{5\quad Real points and the rational parameters}
+
+\textbf{Corollary (proved).} These binary geometries are polytopal in the sense of [1, \S2.4]. Their nonnegative parts are closed disks with a boundary of $n$ intervals.
+
+\pf For a strictly positive solution every $u_i$ lies in $(0,1)$ by its own equation. We have $x_1=u_1$ and $L=(1-u_1)u_2$, so the point is determined by $u_1,u_2$ by Lemma 4. Conversely, start with any $(u_1,u_2)\in(0,1)^2$. Put $x_1=u_1$ and $L=(1-u_1)u_2$. Then $0<L<1-x_1$ and
+\[
+ D_i\ge 1-x_1/(1-L)>0,\qquad
+ a_i=\frac{L D_{i-1}}{D_i},\qquad 1-a_i=\frac{1-L-x_1}{D_i}.
+\]
+Thus $0<a_i<1$. Likewise $0<x_i<1$ for $1\le i\le N$, since $x_i=L^{i-1}x_1/D_{i-1}$ and $1-x_i=D_i/D_{i-1}$. All the coordinates in Lemma 2 are positive, with $U_1=u_1$ and $U_2=L/(1-x_1)=u_2$. The maps are continuous inverses, proving that the positive part is an open square.
+
+The nonnegative part is closed in $[0,1]^n$, hence compact. By Lemma 5 and the real inverse function theorem it is a surface with corners. Indeed at a point on just one line the vanishing coordinate is a local parameter together with a coordinate along the line. At a crossing both zero coordinates are local parameters. All other inequalities are strict locally. Thus the interior is dense, and the boundary is a single cycle of $n$ segments, each given by the nonnegative part of the line in Lemma 5.
+
+The closure of the connected interior is connected. After rounding the corners, a collar of the boundary shows that the compact surface is homotopy equivalent to its contractible interior. By the classification of compact surfaces it is a closed disk. The segments and endpoints give closed and open balls in the lower dimensions as required. \fin
+
+\textbf{Proved. The exceptional curve.} On the locus of nonzero coordinates write $b=1/u_1$ and $t=b(1-L)-1$. For $L\ne1$ set $P_k=L^k+t=(1-L)bD_k$ for $0\le k\le N$. These quantities are nonzero by Lemma 4. Taking successive ratios of $a_i=LD_{i-1}/D_i$ and using the endpoints gives
+\[
+ u_0=\frac{t(1-L)}{P_N},\quad u_1=\frac{1-L}{P_0},\quad
+ u_2=\frac{LP_0}{P_1},\quad u_{n-1}=\frac{P_N}{P_{N-1}},\quad
+ u_j=\frac{P_{j-2}^2}{P_{j-3}P_{j-1}}\quad(3\le j\le n-2).
+\]
+These fractions degenerate at $L=1$, $t=-1$. Lemma 4 instead gives $D_i=1-i u_1$ there. Since $a_i=D_{i-1}/D_i$, $1-a_i=-u_1/D_i$ and $x_i=u_1/D_{i-1}$, the omitted curve in the nonzero locus has $b\notin\{0,\ldots,N\}$. Indeed all $a_i,b_i$ are then nonzero and the remaining coordinates $u_0,u_1$ are nonzero. It lies on the same surface.
+
+\newpage
+\section*{6\quad Scope and checks}
+\textbf{Proved. Relation to a rank-two recurrence.} On the locus of nonzero coordinates all $M_j=1-u_j$ are nonzero. For $4\le j\le n-3$ the exponents give
+\[
+ M_{j-1}M_{j+1}/M_j^2=u_{j-1}u_{j+1}.
+\]
+Indeed columns $0,1$ cancel and the second difference of $\max(|j-k|-1,0)$ in $j$ is one at $k=j\pm1$ and zero elsewhere. Thus $z_j=u_j/(1-u_j)$ satisfies $z_{j-1}z_{j+1}=(1+z_j)^2$, the affine $A_1^{(1)}$ case of [4, Example 8.6]. The endpoint equations are separate.
+
+\textbf{Proved. Comparison with published equations.} The square, pentagon and an octagon occur in [1]. For $n=6$ the system is [2, \S13.2] in the order $P_1,P_2,S_2,\Sigma P_1,\Sigma P_2,S_1$, also the degree-ten presentation of [3, Example 4.2] in order $(1,2,5,4,3,6)$. This follows by matching the monomials.
+
+For $n\ge7$, no finite-dimensional complex algebra of finite representation type in [2] gives this full system by relabelling. By [2, \S1.1 and Definition 3.2], zero diagonal exponents require rigidity of every indecomposable minimal projective presentation. Shifted indecomposable projectives are pairwise compatible, so the cycle permits at most two simples. Pass to a basic algebra. A common projective summand in both terms of a minimal presentation gives a nonzero morphism to its shift, since the identity on the summand cannot be a sum of compositions through a radical differential. This excludes loops by considering simple modules. Parallel arrows would give a Kronecker quotient of infinite representation type, as seen from arrow scalars $(1,s)$.
+
+A surviving length-two path must then return to its starting vertex. In the corresponding right projective $P$ with algebra radical $J$, $PJ^2/PJ^3$ is nonzero by nilpotence and is the simple top of $P$ since the arrows alternate. Hence $P/PJ^2$ has a repeated projective in its minimal presentation. This excludes all such paths. With radical square zero and at most one incoming and outgoing arrow per vertex, modules split into simples and single-arrow modules by splitting the incoming image inside the outgoing kernel and choosing a complement to that kernel. This gives at most four indecomposable modules and two shifts. This comparison does not address elimination or abstract isomorphism. \fin
+
+{\small
+\textbf{Verified by computation.} For $4\le n\le9$, \texttt{chain.py} checks both polynomial maps and the dimension using exact ideal arithmetic. For $n=7$, the seven equations and the five middle rows give the same reduced Gr\"obner basis over $\Q$ in graded reverse lexicographic order. The proof above is independent of these checks.
+
+\textbf{Scope.} Priority is provisional as of 16 December 2026. We do not classify all exponent matrices or assert the existence of a canonical form.
+
+\medskip
+\textbf{References}\par
+[1] T. Lam, \href{https://arxiv.org/abs/2405.17332v2}{Moduli spaces in positive geometry}, Le Matematiche 80 (2025), 17--101. Numbering follows arXiv:2405.17332v2.\par
+[2] N. Arkani-Hamed, H. Frost, P.-G. Plamondon, G. Salvatori and H. Thomas, \href{https://arxiv.org/abs/2512.24870v2}{Configuration spaces of finite representation type algebras}, arXiv:2512.24870v2.\par
+[3] V. Calvo Cortes and S. Telen, \href{https://arxiv.org/abs/2602.16414v2}{Positive charts of toric varieties}, arXiv:2602.16414v2.\par
+[4] S. Fomin and A. Zelevinsky, \href{https://arxiv.org/abs/math/0602259}{Cluster algebras IV: Coefficients}, Compos. Math. 143 (2007), 112--164.\par
+[5] N. Arkani-Hamed, S. He, T. Lam and H. Thomas, \href{https://arxiv.org/abs/1912.11764}{Binary geometries, generalized particles and strings, and cluster algebras}, arXiv:1912.11764.\par}
+\end{document}

@@ -1,0 +1,7 @@
+PASS n=4  middle rows=2  chain basis=1  dim=2  two inverse maps
+PASS n=5  middle rows=3  chain basis=3  dim=2  two inverse maps
+PASS n=6  middle rows=4  chain basis=6  dim=2  two inverse maps
+PASS n=7  middle rows=5  chain basis=10  dim=2  two inverse maps
+PASS n=8  middle rows=6  chain basis=16  dim=2  two inverse maps
+PASS n=9  middle rows=7  chain basis=23  dim=2  two inverse maps
+PASS 4 negative controls

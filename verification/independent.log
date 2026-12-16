@@ -1,0 +1,9 @@
+PASS 5 equations, reverse chart, lines and limits; 5 points; 5 empty pairs
+PASS 6 equations, reverse chart, lines and limits; 6 points; 9 empty pairs
+PASS 7 equations, reverse chart, lines and limits; 7 points; 14 empty pairs
+PASS 8 equations, reverse chart, lines and limits; 8 points; 20 empty pairs
+PASS 9 equations, reverse chart, lines and limits; 9 points; 27 empty pairs
+PASS 10 equations, reverse chart, lines and limits; 10 points; 35 empty pairs
+PASS exceptional L=1 point for 7 -1/1 1/5 5/4 16/15 9/8 4/3 1/2
+PASS exceptional L=1 point for 9 -1/1 1/7 7/6 36/35 25/24 16/15 9/8 4/3 1/2
+PASS 2 negative controls

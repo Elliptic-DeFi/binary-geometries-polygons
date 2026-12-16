@@ -1,0 +1,35 @@
++ lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ lean -o Polygons.olean Polygons.lean
++ lean -o Certificate.olean Certificate.lean
++ lean Audit.lean
+'Polygon.middle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.system_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.toChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.fromChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.recoverU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.recoverL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.recoverX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tower.nextDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.equationsPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.rationalSurface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.power_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.sectionLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.allPolygons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Polygon.heptagon' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean Bad.lean
+Bad.lean:5:32: error: Tactic `decide` proved that the proposition
+  power 3 2 6 = 2
+is false
+Bad.lean:6:32: error: Tactic `decide` proved that the proposition
+  power 3 0 6 = 1
+is false
++ leanchecker -v Polygons
+replaying Polygons
++ leanchecker -v Certificate
+replaying Certificate
+PASS: 2 modules, 18 axiom reports, 2 negative controls, 2 kernel replays.

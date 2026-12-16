@@ -1,0 +1,131 @@
+# Binary geometries for every polygon with at least four sides
+
+**Author:** Patrick S J Loughran
+
+## Abstract
+
+For every n ≥ 4, we construct a binary geometry for the face complex of the
+n-gon using symmetric integral exponents. The case n = 7 disproves the
+necessity direction of Lam's Conjecture 2.14. A subset of n − 2 equations
+generates the full ideal, which is geometrically prime. The resulting surface
+is a smooth complete intersection. Its coordinate boundary consists of n lines
+meeting transversely in a cycle, and its nonnegative real part is a closed
+disk.
+
+The conjecture is Conjecture 2.14 of Thomas Lam, *Moduli spaces in positive
+geometry*, [arXiv:2405.17332v2](https://arxiv.org/abs/2405.17332v2).
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| [paper/main.pdf](paper/main.pdf) | The manuscript (6 pages). Source in [paper/main.tex](paper/main.tex). |
+| [lean/](lean/) | Lean 4 proofs of the algebraic construction. Start with [lean/Certificate.lean](lean/Certificate.lean), then [lean/README.md](lean/README.md). |
+| [checks/](checks/) | Exact computations for small n in Python (SymPy) and Node.js. See [checks/README.txt](checks/README.txt) and [checks/optional.txt](checks/optional.txt). |
+| [verification/](verification/) | Recorded output of the Lean and computational checks. |
+| [SHA256SUMS.txt](SHA256SUMS.txt) | SHA-256 digests of every other file in the repository. |
+| [CITATION.cff](CITATION.cff), [LICENSE](LICENSE) | Citation metadata and licence texts. |
+
+## Reproducing the checks
+
+Use a clean clone. The repository disables Git line-ending conversion
+(`.gitattributes`), so file digests match on every platform:
+
+```sh
+sha256sum -c SHA256SUMS.txt
+```
+
+**Lean.** Lean 4.36.0 is pinned in `lean/lean-toolchain`. Mathlib is pinned at
+commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` in `lean/lakefile.toml`.
+With elan installed, from `lean/`:
+
+```sh
+lake update
+lake exe cache get Mathlib.RingTheory.AdjoinRoot Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.MvPolynomial.Eval Mathlib.Tactic.Ring Mathlib.Algebra.BigOperators.Ring.Finset
+lake build
+lake env python verify.py
+```
+
+`verify.py` checks the file digests, compiles both proof modules from source,
+compares the axiom report for 18 theorems with `axioms.txt`, confirms that the
+two false statements in `Bad.lean.txt` are rejected, and replays both modules
+in the Lean kernel with `leanchecker`. Expected last line:
+
+```
+PASS: 2 modules, 18 axiom reports, 2 negative controls, 2 kernel replays.
+```
+
+**Computational checks.** From `checks/`, with Python 3.13 and SymPy 1.14.0,
+and Node.js 24:
+
+```sh
+python chain.py
+python direct7.py
+node independent.cjs
+```
+
+Expected output is in `verification/chain.log`, `verification/direct7.log` and
+`verification/independent.log`.
+
+## What Lean verifies, and what it does not
+
+The Lean development proves algebraic statements about the specified family of
+equations, for every n ≥ 4, over any commutative domain. It does not contain a
+formalization of Lam's definition of a binary geometry or of the conjecture.
+The remaining steps are proved by hand in the manuscript.
+
+| Statement | Status |
+|---|---|
+| Exponent formula and compatibility | Lean verified |
+| Equality of the full ideal and the ideal of the n − 2 middle equations | Lean verified |
+| Coordinate maps and their inverses | Lean verified |
+| Primeness of the ideal for arbitrary n | Lean verified |
+| Two fraction-field parameters | Lean verified |
+| Boundary lines and their intersections | Lean verified |
+| Dimension and complete intersection | Handwritten proof |
+| Smoothness and transversality | Handwritten proof |
+| Positive real locus and the closed disk | Handwritten proof |
+| Translation to Lam's definition | Handwritten proof |
+
+The theorems reported in `lean/axioms.txt` depend only on the standard axioms
+`propext`, `Classical.choice` and `Quot.sound`. The proof sources contain no
+`sorry`.
+
+Limitations:
+
+- The Lean check establishes the algebraic statements in the table and
+  nothing beyond them. The conclusion that the construction is a binary
+  geometry in Lam's sense, and therefore the statement about Conjecture 2.14,
+  rests on the handwritten parts of the manuscript.
+- The computational checks are exact but finite. They cover the values of n
+  stated in each script.
+- The machine checks are not independent human review.
+- As stated in the manuscript, priority is provisional as of 16 December 2026.
+
+## AI provenance
+
+During my graduate work in theoretical physics, I studied questions in quantum
+field theory and string theory that build on the mathematics underlying this
+problem. Its connections to scattering amplitudes led me to revisit that
+mathematics with modern AI systems. The precise conjecture addressed here is
+due to Thomas Lam (arXiv:2405.17332v2, Conjecture 2.14). Under my direction,
+AI systems assisted with the construction, developed the proofs, wrote the
+verification code and helped draft and check this note. I take responsibility
+for its contents.
+
+## Citation
+
+Patrick S J Loughran, *Binary geometries for every polygon with at least four
+sides*, version 1.0.0, 2026.
+<https://github.com/PhatDot1/binary-geometries-polygons>
+
+Machine-readable metadata is in [CITATION.cff](CITATION.cff).
+
+## Licence
+
+- Manuscript and exposition (`paper/`, the README files and the text files in
+  `checks/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Lean proofs and verification code (`lean/`, the scripts in `checks/`, and the
+  recorded outputs): [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+Both licence texts are in [LICENSE](LICENSE).

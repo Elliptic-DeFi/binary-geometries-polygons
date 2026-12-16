@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+type: software
+title: "Binary geometries for every polygon with at least four sides"
+abstract: >-
+  For every n >= 4, we construct a binary geometry for the face complex of the
+  n-gon using symmetric integral exponents. The case n = 7 disproves the
+  necessity direction of Lam's Conjecture 2.14. A subset of n - 2 equations
+  generates the full ideal, which is geometrically prime. The resulting surface
+  is a smooth complete intersection. Its coordinate boundary consists of n lines
+  meeting transversely in a cycle, and its nonnegative real part is a closed
+  disk.
+authors:
+  - family-names: Loughran
+    given-names: "Patrick S J"
+version: "1.0.0"
+date-released: "2026-12-16"
+repository-code: "https://github.com/PhatDot1/binary-geometries-polygons"
+url: "https://github.com/PhatDot1/binary-geometries-polygons"
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+keywords:
+  - binary geometry
+  - positive geometry
+  - polygon
+  - complete intersection
+  - Lean 4
+references:
+  - type: article
+    title: "Moduli spaces in positive geometry"
+    authors:
+      - family-names: Lam
+        given-names: Thomas
+    identifiers:
+      - type: other
+        value: "arXiv:2405.17332v2"
+    url: "https://arxiv.org/abs/2405.17332v2"
