@@ -1,6 +1,6 @@
 name = "polygon_proof"
 version = "1.1.0"
-defaultTargets = ["Polygons", "Certificate", "Challenge", "Solution"]
+defaultTargets = ["Polygons", "Certificate", "Challenge", "Solution", "LamDefinition", "LamCycle", "LamPoints", "LamDimension", "LamGeometry", "LamControls", "LamChallenge", "LamSolution"]
 
 [[require]]
 name = "mathlib"
@@ -20,3 +20,27 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+[[lean_lib]]
+name = "LamDefinition"
+
+[[lean_lib]]
+name = "LamCycle"
+
+[[lean_lib]]
+name = "LamPoints"
+
+[[lean_lib]]
+name = "LamDimension"
+
+[[lean_lib]]
+name = "LamGeometry"
+
+[[lean_lib]]
+name = "LamControls"
+
+[[lean_lib]]
+name = "LamChallenge"
+
+[[lean_lib]]
+name = "LamSolution"
