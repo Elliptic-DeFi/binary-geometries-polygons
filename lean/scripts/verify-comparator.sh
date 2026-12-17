@@ -13,6 +13,9 @@ set -euo pipefail
 repository_root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$repository_root"
 
+# Optional argument: the Comparator config to judge, relative to the Lean project.
+source_config=${1:-comparator.json}
+
 for required_command in bwrap lake lean python3; do
   if ! command -v "$required_command" >/dev/null 2>&1; then
     echo "error: $required_command is required to run lake comparator" >&2
@@ -35,7 +38,7 @@ done
 # generated copy does the same, so the local check judges as the registry does.
 config=$(mktemp "${TMPDIR:-/tmp}/palomar-comparator.XXXXXX")
 trap 'rm -f "$config"' EXIT
-python3 - comparator.json "$config" "$prefix" <<'PY'
+python3 - "$source_config" "$config" "$prefix" <<'PY'
 import json
 import pathlib
 import sys
@@ -60,5 +63,10 @@ config["external_kernels"] = {
 pathlib.Path(destination).write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 PY
 
-lake exe cache get Mathlib.RingTheory.AdjoinRoot Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.MvPolynomial.Eval Mathlib.Tactic.Ring Mathlib.Algebra.BigOperators.Ring.Finset
+lake exe cache get Mathlib.RingTheory.AdjoinRoot Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.MvPolynomial.Eval Mathlib.Tactic.Ring Mathlib.Algebra.BigOperators.Ring.Finset \
+  Mathlib.RingTheory.Nullstellensatz Mathlib.RingTheory.KrullDimension.Basic \
+  Mathlib.Analysis.Complex.Polynomial.Basic Mathlib.Tactic.IntervalCases Mathlib.Tactic.NormNum \
+  Mathlib.RingTheory.NoetherNormalization Mathlib.RingTheory.KrullDimension.Polynomial \
+  Mathlib.RingTheory.KrullDimension.Field Mathlib.RingTheory.KrullDimension.NonZeroDivisors \
+  Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis Mathlib.RingTheory.Algebraic.Integral
 lake comparator --config "$config"

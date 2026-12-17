@@ -67,7 +67,8 @@ node independent.cjs
 
 The formal statement can be read without the proofs in `lean/Challenge.lean`. On Linux,
 `bash lean/scripts/verify-comparator.sh` checks that `lean/Solution.lean` proves exactly that
-statement from the three standard axioms.
+statement from the three standard axioms. The same script with the argument
+`lam-comparator.json` checks `lean/LamSolution.lean` against `lean/LamChallenge.lean`.
 
 Expected output is in `verification/chain.log`, `verification/direct7.log` and
 `verification/independent.log`.
@@ -75,9 +76,10 @@ Expected output is in `verification/chain.log`, `verification/direct7.log` and
 ## What Lean verifies, and what it does not
 
 The Lean development proves algebraic statements about the specified family of
-equations, for every n ≥ 4, over any commutative domain. It does not contain a
-formalization of Lam's definition of a binary geometry or of the conjecture.
-The remaining steps are proved by hand in the manuscript.
+equations, for every n ≥ 4, over any commutative domain. For the heptagon it also
+contains a formalization of Lam's Definition 2.1 and Conjecture 2.14 over the complex
+numbers, in [lean/LamDefinition.lean](lean/LamDefinition.lean), and a proof that the
+seven equations satisfy it. The remaining steps are proved by hand in the manuscript.
 
 | Statement | Status |
 |---|---|
@@ -87,21 +89,25 @@ The remaining steps are proved by hand in the manuscript.
 | Primeness of the ideal for arbitrary n | Lean verified |
 | Two fraction-field parameters | Lean verified |
 | Boundary lines and their intersections | Lean verified |
-| Dimension and complete intersection | Handwritten proof |
+| n = 7: the equations satisfy Definition 2.1 as formalized (dimension, incidence, irreducibility and codimension of every section) | Lean verified |
+| n = 7: Conjecture 2.14 as formalized is false | Lean verified |
+| Dimension and translation to Lam's definition for n ≠ 7 | Handwritten proof |
+| Complete intersection | Handwritten proof |
 | Smoothness and transversality | Handwritten proof |
 | Positive real locus and the closed disk | Handwritten proof |
-| Translation to Lam's definition | Handwritten proof |
 
-The theorems reported in `lean/axioms.txt` depend only on the standard axioms
-`propext`, `Classical.choice` and `Quot.sound`. The proof sources contain no
-`sorry`.
+The theorems reported in `lean/axioms.txt` and `lean/lam-axioms.txt` depend only
+on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The proof
+sources contain no `sorry`.
 
 Limitations:
 
-- The Lean check establishes the algebraic statements in the table and
-  nothing beyond them. The conclusion that the construction is a binary
-  geometry in Lam's sense, and therefore the statement about Conjecture 2.14,
-  rests on the handwritten parts of the manuscript.
+- The Lean check establishes the statements in the table and nothing beyond
+  them. For n = 7 the conclusion about Conjecture 2.14 holds for the definition
+  as written in `lean/LamDefinition.lean`; that this file renders Lam's text
+  faithfully is a matter for a reader, and each declaration quotes the sentence
+  it encodes. For other n the conclusion rests on the handwritten parts of the
+  manuscript.
 - The computational checks are exact but finite. They cover the values of n
   stated in each script.
 - The machine checks are not independent human review.

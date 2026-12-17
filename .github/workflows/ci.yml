@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, palomar]
+    branches: [main, palomar, lam-heptagon]
   pull_request:
   workflow_dispatch:
 
@@ -31,6 +31,11 @@ jobs:
         run: |
           lake env lean Audit.lean | tee audit.out
           diff <(tr -d '\r' < audit.out) <(tr -d '\r' < axioms.txt)
+      - name: Axiom audit of the heptagon counterexample and its controls
+        working-directory: lean
+        run: |
+          { lake env lean LamSolution.lean; lake env lean LamControls.lean; } | tee lam-audit.out
+          diff <(tr -d '\r' < lam-audit.out) <(tr -d '\r' < lam-axioms.txt)
       - name: Negative controls must be rejected
         working-directory: lean
         run: |
@@ -56,3 +61,5 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Run the toolchain's lake comparator
         run: bash lean/scripts/verify-comparator.sh
+      - name: Run lake comparator on the heptagon counterexample
+        run: bash lean/scripts/verify-comparator.sh lam-comparator.json

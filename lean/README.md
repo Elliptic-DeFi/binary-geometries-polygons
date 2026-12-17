@@ -8,11 +8,24 @@ Under my direction, AI systems assisted with the construction by proposing the f
 
 ## Start with Certificate.lean
 
-Read the fields of `Polygon.Certificate` before interpreting the theorem names. The theorem `Polygon.allPolygons K m` proves these algebraic conditions over any commutative domain K in universe 0, with n = m + 4 vertices. `Polygon.heptagon K` specializes to m = 3. Both are theorems about a specified family. This supplement does not take a formalization of Lam’s definition or conjecture as an input.
+Read the fields of `Polygon.Certificate` before interpreting the theorem names. The theorem `Polygon.allPolygons K m` proves these algebraic conditions over any commutative domain K in universe 0, with n = m + 4 vertices. `Polygon.heptagon K` specializes to m = 3. Both are theorems about a specified family and do not take a formalization of Lam’s definition or conjecture as an input.
+
+## Lam's definition and the heptagon
+
+`LamDefinition.lean` states Lam's Definition 2.1 and Conjecture 2.14 over the complex numbers. It imports only Mathlib, and each declaration quotes the sentence of arXiv:2405.17332v2 that it encodes. A variety is its set of complex points. Irreducibility is primality of the vanishing ideal. Dimension is the Krull dimension of the coordinate ring. A section over a face S is the closed set where the coordinates in S vanish, and for an irreducible section pure codimension |S| is the dimension count dim − |S|. The empty face is included, which requires the whole zero set to be irreducible.
+
+`Lam.heptagon_counterexample` in `LamSolution.lean` proves that the seven equations with exponents `Polygon.power 3` satisfy this definition for the face complex of the heptagon, and that the formalized conjecture is false. The proof uses `Polygon.allPolygons ℂ 3`.
+
+- `LamCycle.lean`: the heptagon complex is flag with largest face of size two, and the exponents vanish exactly on compatible pairs.
+- `LamPoints.lean`: the complex zero set is the zero locus of the certificate's ideal, its vanishing ideal is that prime ideal by the Nullstellensatz, each vertex section is a parametrized line, each edge section is one point, and a section is non-empty exactly on faces.
+- `LamDimension.lean`: two general lemmas. A finitely generated domain over a field with transcendence degree two has Krull dimension at most two, by Noether normalization. A domain that is algebraic over an injective copy of K[L][x] has transcendence degree two.
+- `LamGeometry.lean`: the surface has dimension two, the upper bound from the certificate's two parameters and the lower bound from a surjection onto ℂ[t]; vertex sections have dimension one and edge sections dimension zero.
+- `LamControls.lean`: three statements proved false: the definition with one exponent set to zero, a common point of the non-adjacent coordinates 0 and 2, and the definition with all exponents zero.
+- `LamChallenge.lean` repeats the definitions with Mathlib imports only and leaves the theorem unproved; `lam-comparator.json` configures `lake comparator` for the pair. `lam-axioms.txt` records the axiom reports.
 
 ## Statement and solution modules
 
-`Challenge.lean` states the result on its own: it imports only Mathlib, repeats the definitions the statement needs, and leaves `Polygon.Palomar.all_polygons` unproved. `Solution.lean` proves the same statement from `Polygon.allPolygons`. `comparator.json` configures `lake comparator`, which checks that the two statements coincide and that the proof uses only the three standard axioms; run it on Linux with `bash scripts/verify-comparator.sh`. All Lean files use the module system. `formalization.yaml` records scope, sources and the role of AI.
+`Challenge.lean` states the result on its own: it imports only Mathlib, repeats the definitions the statement needs, and leaves `Polygon.Palomar.all_polygons` unproved. `Solution.lean` proves the same statement from `Polygon.allPolygons`. `comparator.json` configures `lake comparator`, which checks that the two statements coincide and that the proof uses only the three standard axioms; run it on Linux with `bash scripts/verify-comparator.sh`, or with the argument `lam-comparator.json` for the heptagon pair. All Lean files use the module system. `formalization.yaml` records scope, sources and the role of AI.
 
 ## What Lean checks
 
@@ -25,7 +38,7 @@ Read the fields of `Polygon.Certificate` before interpreting the theorem names. 
 
 ## Where human review is needed
 
-The Lean proof ends at the algebraic statements above. The dimension theorem for affine domains, height and complete intersection deductions, passage to complex varieties and codimensions, smoothness, transversality and interpretation of Lam’s definition are in the written proof. Section 5 and the literature and priority discussion are outside Lean. No independent human review is represented by these checks.
+For n = 7 the Lean proof reaches Lam's definition as formalized in `LamDefinition.lean`. Whether that file renders Definition 2.1 and Conjecture 2.14 faithfully is for a reader to judge against pages 17–21 of the paper. For general n the Lean proof ends at the algebraic statements of `Polygon.Certificate`, and the dimension theorem, passage to complex varieties and codimensions and interpretation of Lam’s definition are in the written proof. Complete intersection, smoothness and transversality are in the written proof for every n. Section 5 and the literature and priority discussion are outside Lean. No independent human review is represented by these checks.
 
 ## Reproduce
 

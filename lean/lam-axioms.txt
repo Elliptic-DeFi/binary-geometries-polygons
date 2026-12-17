@@ -1,0 +1,4 @@
+'Lam.heptagon_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LamControls.wrongExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LamControls.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LamControls.badSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
