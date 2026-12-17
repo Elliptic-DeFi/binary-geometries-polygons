@@ -48,7 +48,7 @@ sources:
     id: "arXiv:2405.17332v2"
     type: "article"
     location: "https://arxiv.org/abs/2405.17332v2"
-    relationship: formalizes
+    relationship: background
     note: >-
       Definition 2.1 (pages 17-18) and the statement of Conjecture 2.14
       (page 21) are formalized in LamDefinition.lean and repeated in
