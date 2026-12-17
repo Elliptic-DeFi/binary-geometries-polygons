@@ -2,18 +2,19 @@
 version: "v0.4"
 
 project:
-  name: "Binary geometries for polygons: the algebraic certificate"
+  name: "Binary geometries for every polygon with at least four sides"
   description: >-
     For every n >= 4, the n-gon has an explicit system of n equations
     u_i + prod_j u_j^(a_ij) = 1 with symmetric integer exponents: a_ij is 0 on
     the diagonal and on adjacent vertices, 1 if either vertex is among the
     first two, and otherwise the distance between the vertices minus one. Lean
-    verifies the algebraic part of the construction over every commutative
-    domain: the support of the exponents, primeness of the ideal, generation
-    of the ideal by the n - 2 middle equations, equality with a nested-product
-    presentation, two independent parameters generating the quotient
-    rationally, and the coordinate boundary (n lines, each with a unique
-    parameter, meeting exactly at adjacent pairs).
+    verifies that over the complex numbers these equations cut out a binary
+    geometry for the face complex of the n-gon in the sense of Definition 2.1
+    of Lam (arXiv:2405.17332v2), as formalized in LamDefinition.lean: the zero
+    set is irreducible of dimension two, its coordinate sections are non-empty
+    exactly on faces, vertex sections are irreducible curves and edge sections
+    are single points. Hence the equivalence in Lam's Conjecture 2.14 fails at
+    every n >= 4 outside {4, 5, 6, 8}.
   authors:
     - "Patrick S J Loughran"
   license: "Apache-2.0"
@@ -34,8 +35,11 @@ sources:
     relationship: other
     note: >-
       The construction and its proof are first presented in this manuscript,
-      which is in the same repository. Sections 2 to 4 contain the algebra
-      formalized here.
+      which is in the same repository. The Lean proof follows the algebra of
+      Sections 2 to 4 and replaces the manuscript's dimension and codimension
+      arguments by a proof through Noether normalization and transcendence
+      degree. The manuscript at v1.0.0 predates the formalization of Lam's
+      definition and describes those steps as handwritten.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "Moduli spaces in positive geometry"
@@ -44,10 +48,12 @@ sources:
     id: "arXiv:2405.17332v2"
     type: "article"
     location: "https://arxiv.org/abs/2405.17332v2"
-    relationship: background
+    relationship: formalizes
     note: >-
-      Source of the definition of a binary geometry and of Conjecture 2.14 on
-      polygons. Neither the definition nor the conjecture is formalized here.
+      Definition 2.1 (pages 17-18) and the statement of Conjecture 2.14
+      (page 21) are formalized in LamDefinition.lean and repeated in
+      AllChallenge.lean. The theorem proved here contradicts the conjecture;
+      it does not formalize a result of the paper.
     license: "unknown"
     author_endorsement: "not-contacted"
 
@@ -55,16 +61,18 @@ related_formalizations: []
 
 status:
   scope: >-
-    Formalized: the single theorem Polygon.Palomar.all_polygons, which states
-    the fields of Polygon.Certificate for every m (the polygon has m + 4
-    sides) and every commutative domain K in universe 0. Not formalized: Lam's
-    definition of a binary geometry, his Conjecture 2.14, the dimension
-    theorem and the complete-intersection deduction, the passage to complex
-    varieties, smoothness, transversality of the boundary lines, and the
-    description of the nonnegative real locus as a closed disk. Those steps
-    are proved by hand in the manuscript. The statement that the heptagon
-    contradicts Conjecture 2.14 therefore rests on the manuscript and is not
-    a consequence of the Lean theorem alone.
+    Formalized: the single theorem all_polygons_binary, which states
+    Lam.Binary (Lam.polygon (m + 4)) for the exponents Polygon.power m, for
+    every m. Lam.Binary encodes Definition 2.1 over the complex numbers: flag
+    complex, exponents positive exactly on incompatible pairs, dimension of
+    the zero set equal to dim of the complex plus one, a coordinate section
+    non-empty exactly when its index set is a face, and each such section
+    irreducible of the expected dimension, including the empty face. The
+    solution module also proves that the equivalence of Conjecture 2.14 fails
+    at each n >= 4 outside {4, 5, 6, 8}. Not formalized: complete
+    intersection, smoothness, transversality of the boundary lines and the
+    description of the nonnegative real locus as a closed disk. These are not
+    conditions of Definition 2.1 and are proved by hand in the manuscript.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -78,8 +86,9 @@ automation:
         AI systems, directed by the author, proposed the family of equations,
         developed the written proofs and wrote the Lean development. The
         specific models were not recorded. A separate AI coding assistant
-        ported the files to the Lean module system and prepared the
-        Challenge and Solution modules.
+        ported the files to the Lean module system, compared the definition
+        file with the source text, wrote its docstrings and prepared the
+        continuous integration.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -94,34 +103,51 @@ automation:
 
 fidelity:
   divergences: >-
-    Lean indexes cuts from 0 where Section 2 of the manuscript indexes them
-    from 1. Coordinates are functions on the natural numbers of which only
-    indices 0 to m + 3 are used; the ideal lives in the polynomial ring on
-    exactly Fin (m + 4). The certificate is stated for commutative domains in
-    universe 0. No other divergence is known.
+    Lam's vertex set {1, ..., n} is Fin n. The exponents are a full n by n
+    matrix of natural numbers that is zero on compatible pairs, so the product
+    over all j equals Lam's product over incompatible j. A variety is its set
+    of complex points. Irreducibility is primality of the vanishing ideal.
+    Dimension is the Krull dimension of the coordinate ring. Pure codimension
+    |S| of an irreducible section is stated as dimension dim - |S|. The flag
+    clause is stated for index sets of every size. The conjecture is stated
+    for n >= 3. No other divergence is known.
 
 review:
   status: "self-assessed"
   reviewers:
     - "none"
   notes: >-
-    The Challenge statement was compared declaration by declaration with the
-    proof development. Exact computations for small n (Python with SymPy and
-    Node.js, in checks/) agree with the algebraic statements. No independent
-    human review of the Lean development is represented here.
+    LamDefinition.lean was compared clause by clause with pages 17 to 21 of
+    the source, and each declaration quotes the sentence it encodes. The
+    transcription of the exponents of Propositions 2.12 and 2.13 in
+    AllControls.lean was compared with the source. Three negative controls
+    are proved false for every m. No rigorous independent human review of the
+    Lean development is represented here.
 
 alignment:
-  namespace: "Polygon"
+  namespace: "Lam"
   statements:
-    - source: "Manuscript, page 1 (exponents) and Sections 2 to 4"
-      lean: "Polygon.Palomar.all_polygons"
-      module: "Challenge"
+    - source: "Lam, arXiv:2405.17332v2, Definition 2.1, pages 17-18"
+      lean: "Lam.Binary"
+      module: "AllChallenge"
+      status: "formalized"
+      note: >-
+        Definition over the complex numbers with the conventions listed under
+        fidelity.
+    - source: "Lam, arXiv:2405.17332v2, Conjecture 2.14, page 21"
+      lean: "Lam.Conjecture214"
+      module: "AllChallenge"
+      status: "formalized"
+      note: >-
+        Statement only. The solution module proves that the equivalence fails
+        at every n >= 4 outside {4, 5, 6, 8}.
+    - source: "Manuscript, main theorem"
+      lean: "all_polygons_binary"
+      module: "AllChallenge"
       status: "partial"
       note: >-
-        Covers the exponent support, ideal equalities, primeness, the two
-        parameters and the boundary lines and points. The geometric
-        conclusions of the manuscript (dimension, smoothness, transversality,
-        the real disk, the comparison with Lam's definition) are outside the
-        Lean statement.
+        Covers the claim that the equations give a binary geometry in the
+        sense of Definition 2.1 for every n >= 4. Smoothness, complete
+        intersection and the real disk are outside the Lean statement.
 
 acknowledgements: "Mathlib and the Lean 4 developers."
