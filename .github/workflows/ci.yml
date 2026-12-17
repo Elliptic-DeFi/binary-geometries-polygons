@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, palomar, lam-heptagon]
+    branches: [main, palomar, lam-heptagon, lam-all-polygons]
   pull_request:
   workflow_dispatch:
 
@@ -36,6 +36,11 @@ jobs:
         run: |
           { lake env lean LamSolution.lean; lake env lean LamControls.lean; } | tee lam-audit.out
           diff <(tr -d '\r' < lam-audit.out) <(tr -d '\r' < lam-axioms.txt)
+      - name: Axiom audit of the theorem for every polygon and its controls
+        working-directory: lean
+        run: |
+          { lake env lean AllSolution.lean; lake env lean AllControls.lean; } | tee all-audit.out
+          diff <(tr -d '\r' < all-audit.out) <(tr -d '\r' < all-axioms.txt)
       - name: Negative controls must be rejected
         working-directory: lean
         run: |
@@ -63,3 +68,5 @@ jobs:
         run: bash lean/scripts/verify-comparator.sh
       - name: Run lake comparator on the heptagon counterexample
         run: bash lean/scripts/verify-comparator.sh lam-comparator.json
+      - name: Run lake comparator on the theorem for every polygon
+        run: bash lean/scripts/verify-comparator.sh all-comparator.json

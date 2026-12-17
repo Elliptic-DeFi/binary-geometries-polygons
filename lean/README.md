@@ -23,9 +23,15 @@ Read the fields of `Polygon.Certificate` before interpreting the theorem names. 
 - `LamControls.lean`: three statements proved false: the definition with one exponent set to zero, a common point of the non-adjacent coordinates 0 and 2, and the definition with all exponents zero.
 - `LamChallenge.lean` repeats the definitions with Mathlib imports only and leaves the theorem unproved; `lam-comparator.json` configures `lake comparator` for the pair. `lam-axioms.txt` records the axiom reports.
 
+## Every polygon
+
+`all_polygons_binary m` in `AllSolution.lean` proves `Lam.Binary (Lam.polygon (m + 4))` for the exponents `Polygon.power m`, for every m, from `Polygon.allPolygons ℂ m` and the lemmas of `LamDimension.lean`. `conjecture214_fails_at` states that the equivalence of Conjecture 2.14 fails at each n ≥ 4 outside {4, 5, 6, 8}. `AllCycle.lean`, `AllPoints.lean` and `AllGeometry.lean` are the heptagon modules with 7 replaced by m + 4. `AllChallenge.lean` repeats the definitions with Mathlib imports only; `all-comparator.json` configures `lake comparator`; `all-axioms.txt` records the axiom reports.
+
+`AllControls.lean` proves the three negative controls for every m and recovers the heptagon statement at m = 3. It also records the small cases. For the square and the pentagon every incompatible exponent is one, as in Lam's Example 2.4 and equation (0.1). For the hexagon and the octagon the exponent matrix here is symmetric, while those of Lam's Propositions 2.12 and 2.13 are not, so the two exponent systems differ under any relabeling of vertices. Whether the varieties are isomorphic is not examined.
+
 ## Statement and solution modules
 
-`Challenge.lean` states the result on its own: it imports only Mathlib, repeats the definitions the statement needs, and leaves `Polygon.Palomar.all_polygons` unproved. `Solution.lean` proves the same statement from `Polygon.allPolygons`. `comparator.json` configures `lake comparator`, which checks that the two statements coincide and that the proof uses only the three standard axioms; run it on Linux with `bash scripts/verify-comparator.sh`, or with the argument `lam-comparator.json` for the heptagon pair. All Lean files use the module system. `formalization.yaml` records scope, sources and the role of AI.
+`Challenge.lean` states the result on its own: it imports only Mathlib, repeats the definitions the statement needs, and leaves `Polygon.Palomar.all_polygons` unproved. `Solution.lean` proves the same statement from `Polygon.allPolygons`. `comparator.json` configures `lake comparator`, which checks that the two statements coincide and that the proof uses only the three standard axioms; run it on Linux with `bash scripts/verify-comparator.sh`, or with the argument `lam-comparator.json` or `all-comparator.json` for the other two pairs. All Lean files use the module system. `formalization.yaml` records scope, sources and the role of AI.
 
 ## What Lean checks
 
@@ -38,7 +44,7 @@ Read the fields of `Polygon.Certificate` before interpreting the theorem names. 
 
 ## Where human review is needed
 
-For n = 7 the Lean proof reaches Lam's definition as formalized in `LamDefinition.lean`. Whether that file renders Definition 2.1 and Conjecture 2.14 faithfully is for a reader to judge against pages 17–21 of the paper. For general n the Lean proof ends at the algebraic statements of `Polygon.Certificate`, and the dimension theorem, passage to complex varieties and codimensions and interpretation of Lam’s definition are in the written proof. Complete intersection, smoothness and transversality are in the written proof for every n. Section 5 and the literature and priority discussion are outside Lean. No independent human review is represented by these checks.
+For every n ≥ 4 the Lean proof reaches Lam's definition as formalized in `LamDefinition.lean`. Whether that file renders Definition 2.1 and Conjecture 2.14 faithfully is for a reader to judge against pages 17–21 of the paper. Complete intersection, smoothness, transversality and the positive real locus are in the written proof. Section 5 and the literature and priority discussion are outside Lean. No independent human review is represented by these checks.
 
 ## Reproduce
 

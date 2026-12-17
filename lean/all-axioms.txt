@@ -1,0 +1,5 @@
+'all_polygons_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'conjecture214_fails_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllControls.wrongExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllControls.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllControls.badSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
