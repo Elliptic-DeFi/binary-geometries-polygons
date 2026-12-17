@@ -24,7 +24,8 @@ geometry*, [arXiv:2405.17332v2](https://arxiv.org/abs/2405.17332v2).
 | [checks/](checks/) | Exact computations for small n in Python (SymPy) and Node.js. See [checks/README.txt](checks/README.txt) and [checks/optional.txt](checks/optional.txt). |
 | [verification/](verification/) | Recorded output of the Lean and computational checks. |
 | [SHA256SUMS.txt](SHA256SUMS.txt) | SHA-256 digests of every other file in the repository. |
-| [CITATION.cff](CITATION.cff), [LICENSE](LICENSE) | Citation metadata and licence texts. |
+| [lean/Challenge.lean](lean/Challenge.lean), [lean/Solution.lean](lean/Solution.lean) | The formal statement on its own, and its proof, in the layout checked by Lean's `lake comparator`. Metadata in [lean/formalization.yaml](lean/formalization.yaml). |
+| [CITATION.cff](CITATION.cff), [LICENSE](LICENSE), [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0) | Citation metadata and licence texts. |
 
 ## Reproducing the checks
 
@@ -63,6 +64,10 @@ python chain.py
 python direct7.py
 node independent.cjs
 ```
+
+The formal statement can be read without the proofs in `lean/Challenge.lean`. On Linux,
+`bash lean/scripts/verify-comparator.sh` checks that `lean/Solution.lean` proves exactly that
+statement from the three standard axioms.
 
 Expected output is in `verification/chain.log`, `verification/direct7.log` and
 `verification/independent.log`.
@@ -128,4 +133,5 @@ Machine-readable metadata is in [CITATION.cff](CITATION.cff).
 - Lean proofs and verification code (`lean/`, the scripts in `checks/`, and the
   recorded outputs): [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
-Both licence texts are in [LICENSE](LICENSE).
+The Apache License text is in [LICENSE](LICENSE) and the CC BY 4.0 text is in
+[LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0).

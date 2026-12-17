@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main, palomar]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build with Lean and audit axioms
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          lake-package-directory: lean
+          build: true
+      - name: Axiom audit
+        working-directory: lean
+        run: |
+          lake env lean Audit.lean | tee audit.out
+          diff <(tr -d '\r' < audit.out) <(tr -d '\r' < axioms.txt)
+      - name: Negative controls must be rejected
+        working-directory: lean
+        run: |
+          cp Bad.lean.txt Bad.lean
+          if lake env lean Bad.lean; then echo "negative control accepted"; exit 1; fi
+
+  comparator:
+    name: Check statement against solution
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          lake-package-directory: lean
+          build: false
+      - name: Install bubblewrap for lake comparator's sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Run the toolchain's lake comparator
+        run: bash lean/scripts/verify-comparator.sh

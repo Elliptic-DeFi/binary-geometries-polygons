@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Binary geometries for polygons: the algebraic certificate"
+  description: >-
+    For every n >= 4, the n-gon has an explicit system of n equations
+    u_i + prod_j u_j^(a_ij) = 1 with symmetric integer exponents: a_ij is 0 on
+    the diagonal and on adjacent vertices, 1 if either vertex is among the
+    first two, and otherwise the distance between the vertices minus one. Lean
+    verifies the algebraic part of the construction over every commutative
+    domain: the support of the exponents, primeness of the ideal, generation
+    of the ideal by the n - 2 middle equations, equality with a nested-product
+    presentation, two independent parameters generating the quotient
+    rationally, and the coordinate boundary (n lines, each with a unique
+    parameter, meeting exactly at adjacent pairs).
+  authors:
+    - "Patrick S J Loughran"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Patrick S J Loughran"
+
+classification:
+  arxiv: ["math.AG", "math.CO"]
+  msc2020: ["14M10", "05E45"]
+
+sources:
+  - title: "Binary geometries for every polygon with at least four sides"
+    authors:
+      - "Patrick S J Loughran"
+    id: "https://github.com/PhatDot1/binary-geometries-polygons/releases/tag/v1.0.0"
+    type: original-proof
+    location: "paper/main.pdf in this repository"
+    relationship: other
+    note: >-
+      The construction and its proof are first presented in this manuscript,
+      which is in the same repository. Sections 2 to 4 contain the algebra
+      formalized here.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Moduli spaces in positive geometry"
+    authors:
+      - "Thomas Lam"
+    id: "arXiv:2405.17332v2"
+    type: "article"
+    location: "https://arxiv.org/abs/2405.17332v2"
+    relationship: background
+    note: >-
+      Source of the definition of a binary geometry and of Conjecture 2.14 on
+      polygons. Neither the definition nor the conjecture is formalized here.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the single theorem Polygon.Palomar.all_polygons, which states
+    the fields of Polygon.Certificate for every m (the polygon has m + 4
+    sides) and every commutative domain K in universe 0. Not formalized: Lam's
+    definition of a binary geometry, his Conjecture 2.14, the dimension
+    theorem and the complete-intersection deduction, the passage to complex
+    varieties, smoothness, transversality of the boundary lines, and the
+    description of the nonnegative real locus as a closed disk. Those steps
+    are proved by hand in the manuscript. The statement that the heptagon
+    contradicts Conjecture 2.14 therefore rests on the manuscript and is not
+    a consequence of the Lean theorem alone.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        AI systems, directed by the author, proposed the family of equations,
+        developed the written proofs and wrote the Lean development. The
+        specific models were not recorded. A separate AI coding assistant
+        ported the files to the Lean module system and prepared the
+        Challenge and Solution modules.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The author chose the problem, directed the work and takes responsibility
+    for the contents. The Lean code was written by AI systems and checked by
+    compiling it, auditing axioms, running negative controls and replaying
+    the modules in the kernel.
+
+fidelity:
+  divergences: >-
+    Lean indexes cuts from 0 where Section 2 of the manuscript indexes them
+    from 1. Coordinates are functions on the natural numbers of which only
+    indices 0 to m + 3 are used; the ideal lives in the polynomial ring on
+    exactly Fin (m + 4). The certificate is stated for commutative domains in
+    universe 0. No other divergence is known.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Challenge statement was compared declaration by declaration with the
+    proof development. Exact computations for small n (Python with SymPy and
+    Node.js, in checks/) agree with the algebraic statements. No independent
+    human review of the Lean development is represented here.
+
+alignment:
+  namespace: "Polygon"
+  statements:
+    - source: "Manuscript, page 1 (exponents) and Sections 2 to 4"
+      lean: "Polygon.Palomar.all_polygons"
+      module: "Challenge"
+      status: "partial"
+      note: >-
+        Covers the exponent support, ideal equalities, primeness, the two
+        parameters and the boundary lines and points. The geometric
+        conclusions of the manuscript (dimension, smoothness, transversality,
+        the real disk, the comparison with Lam's definition) are outside the
+        Lean statement.
+
+acknowledgements: "Mathlib and the Lean 4 developers."

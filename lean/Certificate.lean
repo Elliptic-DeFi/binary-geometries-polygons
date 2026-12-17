@@ -1,4 +1,8 @@
-import Polygons
+module
+
+public import Polygons
+
+@[expose] public section
 /-!
 Exact scope of the Lean certificate. The dimension theorem for affine domains
 and the passage to complex varieties are external to this statement.

@@ -10,6 +10,10 @@ Under my direction, AI systems assisted with the construction by proposing the f
 
 Read the fields of `Polygon.Certificate` before interpreting the theorem names. The theorem `Polygon.allPolygons K m` proves these algebraic conditions over any commutative domain K in universe 0, with n = m + 4 vertices. `Polygon.heptagon K` specializes to m = 3. Both are theorems about a specified family. This supplement does not take a formalization of Lam’s definition or conjecture as an input.
 
+## Statement and solution modules
+
+`Challenge.lean` states the result on its own: it imports only Mathlib, repeats the definitions the statement needs, and leaves `Polygon.Palomar.all_polygons` unproved. `Solution.lean` proves the same statement from `Polygon.allPolygons`. `comparator.json` configures `lake comparator`, which checks that the two statements coincide and that the proof uses only the three standard axioms; run it on Linux with `bash scripts/verify-comparator.sh`. All Lean files use the module system. `formalization.yaml` records scope, sources and the role of AI.
+
 ## What Lean checks
 
 - `Polygon.power`, `System` and `equations` use the cyclic labels and exponents of page 1. Coordinates indexed by natural numbers are used only from 0 through m+3. The ideal itself is in the polynomial ring on exactly Fin (m+4). `power_zero` checks the support. `system_iff` checks the conversion to nested products.

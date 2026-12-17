@@ -1,6 +1,6 @@
 name = "polygon_proof"
-version = "1.0.0"
-defaultTargets = ["Polygons", "Certificate"]
+version = "1.1.0"
+defaultTargets = ["Polygons", "Certificate", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,11 @@ name = "Polygons"
 
 [[lean_lib]]
 name = "Certificate"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

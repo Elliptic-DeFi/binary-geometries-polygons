@@ -1,8 +1,12 @@
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Algebra.MvPolynomial.Eval
+module
+
+public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.Algebra.Polynomial.Div
+public import Mathlib.Algebra.MvPolynomial.Eval
+
+@[expose] public section
 
 /-!
 Binary geometries for polygons. Algebraic verification supplement.
