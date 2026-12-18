@@ -25,6 +25,7 @@ geometry*, [arXiv:2405.17332v2](https://arxiv.org/abs/2405.17332v2).
 | [verification/](verification/) | Recorded output of the Lean and computational checks. |
 | [SHA256SUMS.txt](SHA256SUMS.txt) | SHA-256 digests of every other file in the repository. |
 | [lean/Challenge.lean](lean/Challenge.lean), [lean/Solution.lean](lean/Solution.lean) | The formal statement on its own, and its proof, in the layout checked by Lean's `lake comparator`. Metadata in [lean/formalization.yaml](lean/formalization.yaml). |
+| [lean/AllChallenge.lean](lean/AllChallenge.lean), [lean/AllSolution.lean](lean/AllSolution.lean) | Lam's Definition 2.1 and the statement for every n ≥ 4 on their own, and the proof, in the same layout. |
 | [CITATION.cff](CITATION.cff), [LICENSE](LICENSE), [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0) | Citation metadata and licence texts. |
 
 ## Reproducing the checks
@@ -126,7 +127,7 @@ for its contents.
 ## Citation
 
 Patrick S J Loughran, *Binary geometries for every polygon with at least four
-sides*, version 1.0.0, 2026.
+sides*, version 1.1.0, 2026.
 <https://github.com/PhatDot1/binary-geometries-polygons>
 
 Machine-readable metadata is in [CITATION.cff](CITATION.cff).

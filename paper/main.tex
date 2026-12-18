@@ -6,7 +6,7 @@
 \usepackage[hidelinks]{hyperref}
 \title{Binary geometries for every polygon with at least four sides}
 \author{Patrick S J Loughran}
-\date{16 December 2026}
+\date{18 December 2026}
 \hypersetup{pdfauthor={Patrick S J Loughran},pdfsubject={Algebraic geometry and combinatorics},pdftitle={Binary geometries for every polygon with at least four sides}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
@@ -24,7 +24,7 @@
 {\LARGE\bfseries Binary geometries for every polygon\\with at least four sides\par}
 \medskip
 {\large Patrick S J Loughran\par}
-{\small 16 December 2026\par}
+{\small 18 December 2026 (version 1.1.0; first version 16 December 2026)\par}
 \end{center}
 
 {\small\textbf{Abstract.} For every $n\ge 4$, we construct a binary geometry for the face complex of the $n$-gon using symmetric integral exponents. The case $n=7$ disproves the necessity direction of Lam's Conjecture 2.14. A subset of $n-2$ equations generates the full ideal, which is geometrically prime. The resulting surface is a smooth complete intersection. Its coordinate boundary consists of $n$ lines meeting transversely in a cycle, and its nonnegative real part is a closed disk.\par}
@@ -200,6 +200,8 @@ A surviving length-two path must then return to its starting vertex. In the corr
 
 {\small
 \textbf{Verified by computation.} For $4\le n\le9$, \texttt{chain.py} checks both polynomial maps and the dimension using exact ideal arithmetic. For $n=7$, the seven equations and the five middle rows give the same reduced Gr\"obner basis over $\Q$ in graded reverse lexicographic order. The proof above is independent of these checks.
+
+\textbf{Formal verification.} The accompanying repository contains a Lean~4 formalization over $\C$ of [1, Definition 2.1] for $C_n$, and a machine-checked proof that the equations of the Theorem satisfy it for every $n\ge4$: the dimension, the incidence conditions, and the irreducibility and codimension of every section. Smoothness, the complete intersection statement and the Corollary are not formalized.
 
 \textbf{Scope.} Priority is provisional as of 16 December 2026. We do not classify all exponent matrices or assert the existence of a canonical form.
 
