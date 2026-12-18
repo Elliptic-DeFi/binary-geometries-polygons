@@ -4,14 +4,16 @@ version: "v0.4"
 project:
   name: "Binary geometries for every polygon with at least four sides"
   description: >-
-    For every n >= 4, the n-gon has an explicit system of n equations
-    u_i + prod_j u_j^(a_ij) = 1 with symmetric integer exponents: a_ij is 0 on
-    the diagonal and on adjacent vertices, 1 if either vertex is among the
-    first two, and otherwise the distance between the vertices minus one. Lean
-    verifies that over the complex numbers these equations cut out a binary
-    geometry for the face complex of the n-gon in the sense of Definition 2.1
-    of Lam (arXiv:2405.17332v2), as formalized in LamDefinition.lean: the zero
-    set is irreducible of dimension two, its coordinate sections are non-empty
+    For every n >= 4, label the vertices of the n-gon 0, 1, ..., n-1 in cyclic
+    order. In the n equations u_i + prod_j u_j^(a_ij) = 1, the symmetric
+    exponent a_ij is 0 if i = j or the vertices are adjacent (including
+    0 and n-1). For all other pairs, a_ij is 1 if either label is 0 or 1.
+    Otherwise it is |i - j| - 1, the absolute difference of the vertex labels
+    minus one. Lean verifies that over the complex numbers these equations
+    cut out a binary geometry for the face complex of the n-gon in the sense
+    of Definition 2.1 of Lam (arXiv:2405.17332v2), as formalized in
+    LamDefinition.lean. The zero set is irreducible of dimension two. Its
+    coordinate sections are non-empty
     exactly on faces, vertex sections are irreducible curves and edge sections
     are single points. Hence the equivalence in Lam's Conjecture 2.14 fails at
     every n >= 4 outside {4, 5, 6, 8}.
@@ -30,16 +32,19 @@ sources:
     authors:
       - "Patrick S J Loughran"
     id: "https://github.com/PhatDot1/binary-geometries-polygons/releases/tag/v1.0.0"
-    type: original-proof
-    location: "paper/main.pdf in this repository"
-    relationship: other
+    type: "manuscript"
+    location: "https://github.com/PhatDot1/binary-geometries-polygons/blob/v1.0.0/paper/main.pdf"
+    relationship: formalizes
     note: >-
-      The construction and its proof are first presented in this manuscript,
-      which is in the same repository. The Lean proof follows the algebra of
-      Sections 2 to 4 and replaces the manuscript's dimension and codimension
-      arguments by a proof through Noether normalization and transcendence
-      degree. The manuscript at v1.0.0 predates the formalization of Lam's
-      definition and describes those steps as handwritten.
+      The manuscript in v1.0.0 (16 December 2026, commit 945873e) first
+      presented the result for every n >= 4 in this repository. That release
+      included Lean proofs of the algebraic construction. The first Lean
+      proof that the construction satisfies Lam's Definition 2.1 for every
+      n >= 4 appeared on 17 December 2026 in commit 07254b4
+      (all_polygons_binary in lean/AllSolution.lean). It uses Noether
+      normalization and transcendence degree for the dimension arguments.
+      These dates record the repository history. The manuscript's claim
+      of priority in the literature remains provisional.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "Moduli spaces in positive geometry"
