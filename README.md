@@ -2,6 +2,8 @@
 
 **Author:** Patrick S J Loughran
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000308.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000308)
+
 ## Abstract
 
 For every n ≥ 4, we construct a binary geometry for the face complex of the
