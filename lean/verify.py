@@ -22,13 +22,23 @@ def require(test, msg):
         raise SystemExit(msg)
 
 for line in (src / "SHA256SUMS.txt").read_text().splitlines():
-    expected, name = line.split("  ", 1)
+    expected, name = line.split(None, 1)
+    name = name.lstrip("*")
     require(hashlib.sha256((src / name).read_bytes()).hexdigest() == expected.lower(),
             f"File changed: {name}")
-for name in ["Polygons", "Certificate", "Audit"]:
+proof_modules = [
+    "Polygons", "Certificate", "Audit", "Solution",
+    "LamDefinition", "LamCycle", "LamPoints", "LamDimension", "LamGeometry", "LamControls", "LamSolution",
+    "AllCycle", "AllPoints", "AllGeometry", "AllSolution", "AllControls",
+]
+challenge_modules = ["Challenge", "LamChallenge", "AllChallenge"]
+forbidden = r'\b(sorry|admit|axiom|native_decide|unsafe|extern|implemented_by|opaque|run_cmd|elab|macro)\b'
+for name in proof_modules:
     code = (src / (name + ".lean")).read_text(encoding="utf-8")
-    require(not re.search(r'\b(sorry|admit|axiom|native_decide|unsafe|extern)\b', code),
-            f"Check proof source in {name}.lean")
+    require(not re.search(forbidden, code), f"Check proof source in {name}.lean")
+for name in challenge_modules:
+    code = (src / (name + ".lean")).read_text(encoding="utf-8")
+    require(code.count("sorry") == 1, f"Challenge module {name}.lean must contain exactly one deliberate sorry")
 
 version = run("lean", "--version")
 require("4.36.0" in version, "Use Lean 4.36.0")

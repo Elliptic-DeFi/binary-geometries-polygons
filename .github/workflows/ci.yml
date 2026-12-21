@@ -46,6 +46,9 @@ jobs:
         run: |
           cp Bad.lean.txt Bad.lean
           if lake env lean Bad.lean; then echo "negative control accepted"; exit 1; fi
+      - name: Verify source digests, axioms and kernel replay
+        working-directory: lean
+        run: lake env python verify.py
 
   comparator:
     name: Check statement against solution
@@ -70,3 +73,29 @@ jobs:
         run: bash lean/scripts/verify-comparator.sh lam-comparator.json
       - name: Run lake comparator on the theorem for every polygon
         run: bash lean/scripts/verify-comparator.sh all-comparator.json
+
+  checks:
+    name: Verify manifests and exact computations
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify SHA-256 manifests
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          (cd lean && sha256sum -c SHA256SUMS.txt)
+      - name: Install SymPy 1.14.0
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sympyenv"
+          "$RUNNER_TEMP/sympyenv/bin/pip" install sympy==1.14.0
+          echo "$RUNNER_TEMP/sympyenv/bin" >> "$GITHUB_PATH"
+      - name: Run exact polynomial checks
+        working-directory: checks
+        run: |
+          python3 chain.py
+          python3 direct7.py
+      - name: Run independent Node check
+        working-directory: checks
+        run: node independent.cjs

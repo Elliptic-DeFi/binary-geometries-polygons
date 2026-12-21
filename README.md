@@ -35,8 +35,16 @@ geometry*, [arXiv:2405.17332v2](https://arxiv.org/abs/2405.17332v2).
 Use a clean clone. The repository disables Git line-ending conversion
 (`.gitattributes`), so file digests match on every platform:
 
+On Linux:
+
 ```sh
 sha256sum -c SHA256SUMS.txt
+```
+
+On macOS:
+
+```sh
+shasum -a 256 -c SHA256SUMS.txt
 ```
 
 **Lean.** Lean 4.36.0 is pinned in `lean/lean-toolchain`. Mathlib is pinned at
@@ -44,23 +52,26 @@ commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` in `lean/lakefile.toml`.
 With elan installed, from `lean/`:
 
 ```sh
-lake update
-lake exe cache get Mathlib.RingTheory.AdjoinRoot Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.MvPolynomial.Eval Mathlib.Tactic.Ring Mathlib.Algebra.BigOperators.Ring.Finset
+lake exe cache get
 lake build
 lake env python verify.py
 ```
 
-`verify.py` checks the file digests, compiles both proof modules from source,
-compares the axiom report for 18 theorems with `axioms.txt`, confirms that the
-two false statements in `Bad.lean.txt` are rejected, and replays both modules
-in the Lean kernel with `leanchecker`. Expected last line:
+`lean/lake-manifest.json` is committed and pinned; do not run `lake update`
+before `verify.py`, which checks the manifest against `lean/SHA256SUMS.txt`.
+
+`verify.py` checks the file digests, scans all proof and development modules
+for forbidden proof escapes, compiles both proof modules from source, compares
+the axiom report for 18 theorems with `axioms.txt`, confirms that the two false
+statements in `Bad.lean.txt` are rejected, and replays both modules in the Lean
+kernel with `leanchecker`. Expected last line:
 
 ```
 PASS: 2 modules, 18 axiom reports, 2 negative controls, 2 kernel replays.
 ```
 
-**Computational checks.** From `checks/`, with Python 3.13 and SymPy 1.14.0,
-and Node.js 24:
+**Computational checks.** From `checks/`, with Python 3.10+ and SymPy 1.14.0
+(recorded with Python 3.13), and Node.js 20+ (recorded with Node.js 24):
 
 ```sh
 python chain.py
@@ -101,7 +112,10 @@ satisfy it for every n ≥ 4. The remaining steps are proved by hand in the manu
 
 The theorems reported in `lean/axioms.txt`, `lean/lam-axioms.txt` and `lean/all-axioms.txt` depend only
 on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The proof
-sources contain no `sorry`.
+and development modules contain no `sorry`; the three comparator challenge
+modules (`Challenge.lean`, `LamChallenge.lean`, `AllChallenge.lean`) each contain
+one deliberate `sorry` placeholder for the statement alone and are excluded from
+the proof-module scan and axiom audit.
 
 Limitations:
 
@@ -129,7 +143,8 @@ for its contents.
 ## Citation
 
 Patrick S J Loughran, *Binary geometries for every polygon with at least four
-sides*, version 1.1.0, 2026.
+sides*, manuscript version 1.1.0 (18 December 2026), repository release
+1.1.1 (21 December 2026).
 <https://github.com/PhatDot1/binary-geometries-polygons>
 
 Machine-readable metadata is in [CITATION.cff](CITATION.cff).

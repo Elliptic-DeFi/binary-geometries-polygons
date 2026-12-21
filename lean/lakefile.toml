@@ -1,5 +1,5 @@
 name = "polygon_proof"
-version = "1.1.0"
+version = "1.1.1"
 defaultTargets = ["Polygons", "Certificate", "Challenge", "Solution", "LamDefinition", "LamCycle", "LamPoints", "LamDimension", "LamGeometry", "LamControls", "LamChallenge", "LamSolution", "AllCycle", "AllPoints", "AllGeometry", "AllSolution", "AllControls", "AllChallenge"]
 
 [[require]]

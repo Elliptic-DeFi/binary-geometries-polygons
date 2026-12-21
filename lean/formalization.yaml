@@ -31,20 +31,21 @@ sources:
   - title: "Binary geometries for every polygon with at least four sides"
     authors:
       - "Patrick S J Loughran"
-    id: "https://github.com/PhatDot1/binary-geometries-polygons/releases/tag/v1.0.0"
+    id: "https://github.com/PhatDot1/binary-geometries-polygons/releases/tag/v1.1.1"
     type: "manuscript"
-    location: "https://github.com/PhatDot1/binary-geometries-polygons/blob/v1.0.0/paper/main.pdf"
+    location: "https://github.com/PhatDot1/binary-geometries-polygons/blob/v1.1.1/paper/main.pdf"
     relationship: formalizes
     note: >-
-      The manuscript in v1.0.0 (16 December 2026, commit 945873e) first
-      presented the result for every n >= 4 in this repository. That release
-      included Lean proofs of the algebraic construction. The first Lean
-      proof that the construction satisfies Lam's Definition 2.1 for every
-      n >= 4 appeared on 17 December 2026 in commit 07254b4
-      (all_polygons_binary in lean/AllSolution.lean). It uses Noether
+      The manuscript (v1.1.0, 18 December 2026; repository release v1.1.1,
+      21 December 2026) presents the result and its proof. The v1.0.0 release
+      (16 December 2026, commit 945873e) first presented the result for every
+      n >= 4 in this repository and included Lean proofs of the algebraic
+      construction. The first Lean proof that the construction satisfies Lam's
+      Definition 2.1 for every n >= 4 appeared on 17 December 2026 in commit
+      07254b4 (all_polygons_binary in lean/AllSolution.lean). It uses Noether
       normalization and transcendence degree for the dimension arguments.
-      These dates record the repository history. The manuscript's claim
-      of priority in the literature remains provisional.
+      These dates record the repository history. The manuscript's claim of
+      priority in the literature remains provisional.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "Moduli spaces in positive geometry"
@@ -80,7 +81,7 @@ status:
     conditions of Definition 2.1 and are proved by hand in the manuscript.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
@@ -115,7 +116,9 @@ fidelity:
     Dimension is the Krull dimension of the coordinate ring. Pure codimension
     |S| of an irreducible section is stated as dimension dim - |S|. The flag
     clause is stated for index sets of every size. The conjecture is stated
-    for n >= 3. No other divergence is known.
+    for n >= 3. Definition 2.1 is interpreted as a condition on the complex
+    zero set, matching the separate scheme-theoretic question in Lam's
+    Problem 2.2. No other divergence is known.
 
 review:
   status: "self-assessed"

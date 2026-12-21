@@ -51,15 +51,17 @@ For every n ≥ 4 the Lean proof reaches Lam's definition as formalized in `LamD
 Lean 4.36.0 is pinned in `lean-toolchain`. Mathlib is pinned at fc4f59e577feb1a4956671bc04ac18aaaf8cd842. With elan, Git and network access for dependency installation, run from this directory.
 
 ```sh
-lake update
-lake exe cache get Mathlib.RingTheory.AdjoinRoot Mathlib.Algebra.Polynomial.Div Mathlib.Algebra.MvPolynomial.Eval Mathlib.Tactic.Ring Mathlib.Algebra.BigOperators.Ring.Finset
+lake exe cache get
 lake build
 lake env lean Audit.lean
 lake env leanchecker -v Polygons
 lake env leanchecker -v Certificate
 ```
 
-For an automated check after installing dependencies, run `lake env python verify.py` with Python 3.10 or later. It checks the manifest and compiles both proof modules from source in a temporary directory, checks the axiom output, runs the negative controls and invokes the kernel replay commands. Use a clean copy of this supplement to avoid changing line endings or invalidating the manifest.
+`lake-manifest.json` is committed and pinned. Do not run `lake update` before
+verifying the manifest with `verify.py`.
+
+For an automated check after installing dependencies, run `lake env python verify.py` with Python 3.10 or later. It checks the manifest, scans the proof and development modules for forbidden proof escapes, compiles both proof modules from source in a temporary directory, checks the axiom output, runs the negative controls and invokes the kernel replay commands. The three Challenge modules contain the intentional statement-only `sorry` placeholders and are excluded from the proof-module scan. Use a clean copy of this supplement to avoid changing line endings or invalidating the manifest.
 
 The first build may download a large cache. The local verification used the same pinned Lean and precompiled Mathlib with LEAN_PATH, compiling Polygons.lean and then Certificate.lean with `lean -o`. The clean network bootstrap was not tested. The local audit output is in `axioms.txt`. All 18 reports list only propext, Classical.choice and Quot.sound. The two leanchecker commands replay the local declarations in Lean's kernel using their imported environments. They do not independently rebuild Mathlib.
 
